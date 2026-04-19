@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruGuard AI - Nhận Diện Tin Giả</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h1>TruGuard <span>AI</span></h1>
+            </div>
+            <p class="subtitle">Hệ thống nhận diện tin giả & nội dung do AI tạo ra</p>
+        </header>
+
+        <main class="glass-panel">
+            <nav class="tabs">
+                <button class="tab-btn active" data-target="text-analysis">
+                    <i class="fa-solid fa-file-lines"></i> Phân Tích Văn Bản
+                </button>
+                <button class="tab-btn" data-target="image-analysis">
+                    <i class="fa-solid fa-image"></i> Phân Tích Hình Ảnh
+                </button>
+                <button class="tab-btn" data-target="url-analysis">
+                    <i class="fa-solid fa-link"></i> Kiểm Tra Liên Kết
+                </button>
+            </nav>
+
+            <!-- TEXT ANALYSIS SECTION -->
+            <section id="text-analysis" class="tab-content active">
+                <div class="input-container">
+                    <div class="textarea-wrapper">
+                        <div id="text-input" contenteditable="true" data-placeholder="Nhập hoặc dán đoạn văn bản cần kiểm tra tại đây..." class="custom-textarea"></div>
+                        <div class="char-count"><span id="char-current">0</span> / 5000</div>
+                    </div>
+                    
+                    <div class="divider"><span>HOẶC TẢI FILE</span></div>
+
+                    <div class="file-upload-zone" id="text-dropzone">
+                        <input type="file" id="text-file-input" accept=".txt,.pdf,.doc,.docx" hidden>
+                        <div class="upload-content" id="text-upload-content">
+                            <div class="icon-circle">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <h3>Kéo thả file vào đây</h3>
+                            <p>Hỗ trợ định dạng PDF, DOCX, TXT</p>
+                            <button class="btn btn-secondary" onclick="document.getElementById('text-file-input').click()">CHỌN FILE</button>
+                        </div>
+                        <div id="text-file-info" class="file-info hidden">
+                            <div class="file-details">
+                                <i class="fa-solid fa-file-word file-icon"></i>
+                                <div class="file-meta">
+                                    <span class="filename">document.docx</span>
+                                    <span class="filesize">2.4 MB</span>
+                                </div>
+                            </div>
+                            <button class="btn-icon remove-file" id="remove-text-file" title="Xóa file"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button class="btn btn-primary btn-analyze" id="btn-analyze-text">
+                        <span>Phân Tích Ngay</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </div>
+                
+                <div class="results-panel hidden" id="text-results">
+                    <!-- Loading State -->
+                    <div class="loading-state hidden" id="text-loading">
+                        <div class="spinner"></div>
+                        <p>Đang phân tích cấu trúc ngôn ngữ và cú pháp...</p>
+                    </div>
+                    <!-- Result State -->
+                    <div class="result-content hidden" id="text-result-content"></div>
+                </div>
+            </section>
+
+            <!-- IMAGE ANALYSIS SECTION -->
+            <section id="image-analysis" class="tab-content">
+                <div class="file-upload-zone image-zone" id="img-dropzone">
+                    <input type="file" id="img-file-input" accept="image/jpeg,image/png,image/webp" hidden>
+                    <div class="upload-content" id="img-upload-content">
+                        <div class="icon-circle">
+                            <i class="fa-regular fa-image"></i>
+                        </div>
+                        <h3>Kéo thả hình ảnh vào đây</h3>
+                        <p>Hỗ trợ JPG, PNG, WEBP (Tối đa 10MB)</p>
+                        <button class="btn btn-secondary" onclick="document.getElementById('img-file-input').click()">CHỌN HÌNH ẢNH</button>
+                    </div>
+                    <div id="img-preview-container" class="hidden">
+                        <img id="img-preview" src="" alt="Bản xem trước">
+                        <button class="btn-icon remove-file" id="remove-img-file" title="Đổi ảnh"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button class="btn btn-primary btn-analyze" id="btn-analyze-img" disabled>
+                        <span>Phân Tích Ngay</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </div>
+
+                <div class="results-panel hidden" id="img-results">
+                    <!-- Loading State -->
+                    <div class="loading-state hidden" id="img-loading">
+                        <div class="scanner"></div>
+                        <p>Đang quét các điểm ảnh bất thường và dấu hiệu chỉnh sửa phần mềm...</p>
+                    </div>
+                    <!-- Result State -->
+                    <div class="result-content hidden" id="img-result-content"></div>
+                </div>
+            </section>
+
+            <!-- URL ANALYSIS SECTION -->
+            <section id="url-analysis" class="tab-content">
+                <div class="input-container">
+                    <div class="textarea-wrapper" style="min-height: auto; padding: 0.5rem">
+                        <input type="url" id="url-input" placeholder="Dán đường link (URL) từ Facebook, TikTok, Instagram... vào đây" 
+                        style="width: 100%; padding: 1.5rem; background: transparent; border: none; color: white; outline: none; font-size: 1rem; font-family: 'Inter', sans-serif;">
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button class="btn btn-primary btn-analyze" id="btn-analyze-url">
+                        <span>Phân Tích Ngay</span>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </div>
+
+                <div class="results-panel hidden" id="url-results">
+                    <!-- Loading State -->
+                    <div class="loading-state hidden" id="url-loading">
+                        <div class="spinner"></div>
+                        <p>Đang kiểm tra độ uy tín của nguồn tin và đánh giá rủi ro nền tảng...</p>
+                    </div>
+                    <!-- Result State -->
+                    <div class="result-content hidden" id="url-result-content"></div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="app-footer">
+            <p>Hệ thống sử dụng các mô hình học máy mô phỏng. Kết quả chỉ mang tính minh họa.</p>
+        </footer>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.5.1/mammoth.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exifr/dist/full.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://unpkg.com/string-similarity/umd/string-similarity.min.js"></script>
+    
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
